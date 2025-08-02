@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <title>Danh sách phản hồi</title>
+    <!-- base:css -->
+    <link rel="stylesheet" th:href="@{../admin/vendors/mdi/css/materialdesignicons.min.css}">
+    <link rel="stylesheet" th:href="@{../admin/vendors/css/vendor.bundle.base.css}">
+    <!-- endinject -->
+    <!-- inject:css -->
+    <link rel="stylesheet" th:href="@{../admin/css/style.css}">
+    <!-- endinject -->
+    <link rel="shortcut icon" th:href="@{../admin/images/favicon.png}" />
+</head>
+
+<body>
+    <div class="container-scroller d-flex">
+        <!-- partial:../../partials/_sidebar.html -->
+        <div class="offcanvas offcanvas-start" id="sidebarOffcanvas" th:insert="../templates/pages/sidebar.html"></div>
+        <!-- partial -->
+        <div class="container-fluid page-body-wrapper">
+            <!-- partial:./partials/_navbar.html -->
+            <div th:insert="../templates/pages/navbar.html"></div>
+            <h1 class="title" style="text-align: center;"><strong>Danh sách phản hồi</strong></h1>
+            <br>
+            <span style="color:red" th:if="${feedbacks.isEmpty()}">Danh sách phản hồi trống</span>
+            <hr>
+
+            <div class="container">
+                <div class="row">
+                    <div class=" col-12">
+                        <span th:text="${message}" style="color:green"></span>
+                        <div th:if="${feedbacks!=null && !feedbacks.isEmpty()}">
+                            <table class="col-sm-11 table table-striped table-hover">
+                                <tr>
+                                    <th scope="col">Ngày tạo</th>
+                                    <th scope="col">Người viết phản hồi</th>
+                                    <th scope="col">Rating</th>
+                                    <th scope="col">Nội dung phản hồi</th>
+                                    <th scope="col">Trạng thái</th>
+                                    <th scope="col">Trả lời phản hồi</th>
+                                    <th scope="col">Ngày trả lời</th>
+                                    <th scope="col">Người trả lời</th>
+                                    <th scope="col">Hành động</th>
+                                </tr>
+                                <div class="container-fluid">
+                                    <tr th:each="feedback : ${feedbacks}">
+                                        <td th:text="${feedback.createdDate}"></td>
+                                        <td th:text="${feedback.createdBy.username}"></td>
+                                        <td th:text="${feedback.rating}"></td>
+                                        <td th:text="${feedback.feedbackContent}"></td>
+                                        <td th:text="${feedback.status}"></td>
+                                        <td th:text="${feedback.answerContent}"></td>
+                                        <td th:text="${feedback.answeredDate}"></td>
+                                        <td th:text="${feedback.answeredBy!=null?feedback.answeredBy.firstName:''}">
+                                        </td>
+                                        <td th:if="${feedback.status!='Completed'}">
+                                            <button class="btn btn-sm btn-outline-success" style="width: 130px;"><a
+                                                    th:href="'/feedbackAdmin/answer?id='+${feedback.id}">Answer</a></button>
+                                            <button class="btn btn-sm btn-outline-danger" style="width: 130px;"><a
+                                                    th:href="'/feedbackAdmin/pending?id='+${feedback.id}">Mark as
+                                                    Pending</a></button>
+                                        </td>
+                                        <td th:if="${feedback.status == 'Completed'}">
+                                            <button class="btn btn-sm btn-outline-secondary" style="width: 65px;"><a
+                                                    th:href="'/feedbackAdmin/updateAnswer?id='+${feedback.id}">Update</a></button><br>
+                                        </td>
+                                    </tr>
+                                </div>
+                            </table>
+                        </div>
+                        <span style="color: red;" th:text="${error}"></span>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{../admin/vendors/js/vendor.bundle.base.js}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page-->
+    <script src="../admin/js/jquery.cookie.js" type="text/javascript"></script>
+    <!-- End plugin js for this page-->
+    <!-- inject:js -->
+    <script src="../admin/js/off-canvas.js"></script>
+    <script src="../admin/js/hoverable-collapse.js"></script>
+    <script src="../admin/js/template.js"></script>
+</body>
+
+</html>

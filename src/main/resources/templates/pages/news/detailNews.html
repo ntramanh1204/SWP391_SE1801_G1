@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Chi tiết tin tức</title>
+    <link rel="stylesheet" th:href="@{/admin/vendors/mdi/css/materialdesignicons.min.css}">
+    <link rel="stylesheet" th:href="@{/admin/vendors/css/vendor.bundle.base.css}">
+    <link rel="stylesheet" th:href="@{/admin/css/style.css}">
+    <link rel="shortcut icon" th:href="@{/admin/images/favicon.png}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-scroller d-flex">
+        <div class="offcanvas offcanvas-start" id="sidebarOffcanvas" th:insert="../templates/pages/sidebar.html"></div>
+        <div class="container-fluid page-body-wrapper">
+            <div th:insert="../templates/pages/navbar.html"></div>
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <h2 class="card-title text-center mb-4"
+                                    th:text="${news.id == 0 ? 'Create News' : 'Edit News'}"></h2>
+                                <form th:object="${news}"
+                                    th:action="${news.id == 0 ? '/admin-news/create' : '/admin-news/edit/' + news.id}"
+                                    method="post" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <label for="title" class="form-label">Title*</label>
+                                        <input type="text" class="form-control" id="title" th:field="${news.title}"
+                                            placeholder="Enter title">
+                                        <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"
+                                            class="text-danger"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="summary" class="form-label">Summary*</label>
+                                        <textarea class="form-control" id="summary" th:field="${news.summary}" rows="3"
+                                            placeholder="Enter summary"></textarea>
+                                        <div th:if="${#fields.hasErrors('summary')}" th:errors="*{summary}"
+                                            class="text-danger"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="content" class="form-label">Content*</label>
+                                        <textarea class="form-control" id="content" th:field="${news.content}" rows="6"
+                                            placeholder="Enter content"></textarea>
+                                        <div th:if="${#fields.hasErrors('content')}" th:errors="*{content}"
+                                            class="text-danger"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="category" class="form-label">Category*</label>
+                                        <input type="text" class="form-control" id="category"
+                                            th:field="${news.category}" placeholder="Enter category">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="date" class="form-label">Date*</label>
+                                        <input type="date" class="form-control" id="date" th:field="${news.date}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="imageType" class="form-label">Image Source:</label>
+                                        <select class="form-select" id="imageType" name="imageType">
+                                            <option value="url">URL</option>
+                                            <option value="file">Upload File</option>
+                                        </select>
+                                    </div>
+                                    <div id="imageUrlInput" class="mb-3">
+                                        <label for="imageUrl" class="form-label">Image URL:</label>
+                                        <input type="text" id="imageUrl" name="imageUrl" th:field="*{image}" />
+                                    </div>
+                                    <div id="imageFileInput" class="mb-3" style="display: none;">
+                                        <label for="imageFile" class="form-label">Upload Image:</label>
+                                        <input type="file" class="form-control" id="imageFile" name="imageFile"
+                                            accept="image/*">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="tags" class="form-label">Tags</label>
+                                        <input type="text" class="form-control" id="tags" th:field="${news.tags}"
+                                            placeholder="Enter tags">
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">Save</button>
+                                        <a th:href="@{/admin-news}" class="btn btn-secondary">Back to List</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+    <script th:src="@{../admin/vendors/js/vendor.bundle.base.js}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page-->
+    <script src="../admin/js/jquery.cookie.js" type="text/javascript"></script>
+    <!-- End plugin js for this page-->
+    <!-- inject:js -->
+    <script src="../admin/js/off-canvas.js"></script>
+    <script src="../admin/js/hoverable-collapse.js"></script>
+    <script src="../admin/js/template.js"></script>
+    <script th:inline="javascript">
+        $(document).ready(function () {
+            $('#content').summernote({
+                height: 300,
+                toolbar: [
+                    // ['style', ['style']],
+                    ['font', ['bold', 'underline', 'clear']],
+                    // ['color', ['color']],
+                    ['para', ['ul', 'ol']],
+                    // ['table', ['table']],
+                    // ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview']]
+                ]
+            });
+
+            $("#imageType").change(function () {
+                if ($(this).val() === 'url') {
+                    $("#imageUrlInput").show();
+                    $("#imageFileInput").hide();
+                } else {
+                    $("#imageUrlInput").hide();
+                    $("#imageFileInput").show();
+                }
+            });
+
+            $("form").submit(function (event) {
+                let isValid = true;
+                let errorMessage = "";
+
+                const title = $("#title").val().trim();
+                const summary = $("#summary").val().trim();
+                const content = $("#content").summernote('code').trim();
+                const category = $("#category").val().trim();
+                const date = $("#date").val();
+
+                if (title.length === 0) {
+                    isValid = false;
+                    errorMessage += "Title is required.\n";
+                }
+
+                if (summary.length === 0) {
+                    isValid = false;
+                    errorMessage += "Summary is required.\n";
+                }
+
+                if (content.length === 0 || content === '<p><br></p>') {
+                    isValid = false;
+                    errorMessage += "Content is required.\n";
+                }
+
+                if (category.length === 0) {
+                    isValid = false;
+                    errorMessage += "Category is required.\n";
+                }
+
+                if (date === "") {
+                    isValid = false;
+                    errorMessage += "Date is required.\n";
+                }
+
+                const imageType = $("#imageType").val();
+                const imageUrl = $("#imageUrl").val().trim();
+                const imageFile = $("#imageFile").val();
+
+                if (imageType === "url" && (imageUrl === "" || !isValidImageUrl(imageUrl))) {
+                    isValid = false;
+                    errorMessage += "Please enter a valid image URL.\n";
+                } else if (imageType === "file" && imageFile === "") {
+                    isValid = false;
+                    errorMessage += "Please select an image file to upload.\n";
+                }
+
+                if (!isValid) {
+                    alert(errorMessage);
+                    event.preventDefault();
+                }
+            });
+        });
+
+        function isValidImageUrl(url) {
+            console.log(url);
+            if (!url || url.trim() === '') {
+                return false;
+            }
+
+            // Check for a valid URL (starting with http:// or https://)
+            if (url.startsWith("http://") || url.startsWith("https://")) {
+                return true;
+            }
+
+            // Check for a valid relative path to your assets folder
+            if (url.startsWith("/assets/images/news/")) {
+                return true;
+            }
+
+            if (url.endsWith(".jpg") || url.endsWith(".jpeg") || url.endsWith(".png") || url.endsWith(".gif")) {
+                return true;
+            }
+
+            return false; // Invalid URL or relative path
+        }
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Chi tiết Voucher</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/x-icon" href="/assets/images/favicon.svg" />
+
+    <!-- ========================= CSS here ========================= -->
+    <link rel="stylesheet" th:href="@{/assets/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/LineIcons.3.0.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/tiny-slider.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/glightbox.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}" />
+
+</head>
+
+<body>
+    <!-- Preloader -->
+    <!-- <div class="preloader">
+    <div class="preloader-inner">
+        <div class="preloader-icon">
+            <span></span> <span></span>
+        </div>
+    </div>
+</div> -->
+    <!-- /End Preloader -->
+
+    <!-- Start Header Area -->
+    <header th:insert="publics/header.html"></header>
+    <!-- End Header Area -->
+
+    <!-- Start Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="breadcrumbs-content">
+                        <h1 class="page-title">Chi tiết Voucher</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Breadcrumbs -->
+
+    <!-- Start Account Change Password Area -->
+    <div class="account-login section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 col-md-10 offset-md-1 col-12">
+                    <div class="card login-form">
+                        <div class="card-body">
+                            <div class="title">
+                                <h3>Chi tiết Voucher</h3>
+                            </div>
+                            <div class="form-group input-group">
+                                <label for="code">Mã code</label>
+                                <input class="form-control" type="text" id="code" name="code" required
+                                       th:value="${customerVoucher.Voucher.code}" readonly>
+                            </div>
+                            <div class="form-group input-group">
+                                <label class="required" for="platform">Nền tảng</label>
+                                <input class="form-control" type="text" id="platform" name="platform" readonly
+                                       th:field="*{customerVoucher.Voucher.platform}"> 
+                            </div>
+                            <div class="form-group input-group">
+                                <label for="description">Mô tả</label>
+                                <textarea class="form-control" id="description" name="description" readonly
+                                          th:field="${customerVoucher.voucher.description}"></textarea>
+                            </div>
+                            <div class="form-group input-group">
+                                <label for="discount">Discount</label>
+                                <input class="form-control" type="text" id="discount" name="discount" readonly
+                                       th:field="*{customerVoucher.Voucher.discount}">
+                            </div>
+                            <div class="form-group input-group">
+                                <label for="expiredDate">Ngày hết hạn</label>
+                                <input class="form-control" type="text" id="expiredDate" name="expiredDate" readonly
+                                       th:field="*{customerVoucher.voucher.expiredDate}">
+                            </div>
+                            <div class="form-group input-group">
+                                <label for="receivedDate">Ngày nhận</label>
+                                <input class="form-control" type="text" id="receivedDate" name="receivedDate" readonly
+                                       th:field="*{customerVoucher.receivedDate}">
+                            </div>
+
+                            <span th:text="${error}" style="color:red"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer" th:insert="publics/footer.html"></footer>
+    <!-- ========================= scroll-top ========================= -->
+    <a href="#" class="scroll-top"> <i class="lni lni-chevron-up"></i></a>
+
+    <!-- ========================= JS here ========================= -->
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/tiny-slider.js"></script>
+    <script src="assets/js/glightbox.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

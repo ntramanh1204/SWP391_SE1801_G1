@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Danh sách phản hồi</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/assets/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/LineIcons.3.0.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/tiny-slider.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/glightbox.min.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}" />
+</head>
+
+<body>
+<div id="loadingSpinner" class="spinner-wrapper" style="display: none;">
+    <div class="spinner"></div>
+</div>
+<!-- Start Header Area -->
+<header th:insert="../templates/publics/header.html"></header>
+<!-- End Header Area -->
+
+<!-- Start Breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="breadcrumbs-content">
+                    <h1 class="page-title">Danh sách phản hồi</h1>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-12">
+                <ul class="breadcrumb-nav">
+                    <li><a href="/"><i class="lni lni-home"></i> Trang chủ</a></li>
+                    <li>Danh sách phản hồi</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Breadcrumbs -->
+
+    <div class="feedback-list section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-12 col-md-12 col-12">
+                    <div class="order-list-content">
+                        <div class="title mb-4">
+                            <h3>Danh sách phản hồi</h3>
+                            <p>Đây là các phản hồi hệ thống của bạn</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-success"  onclick="window.location.href='/feedback/create'">Tạo phản hồi</button>
+                        <hr/>
+                        <div th:if="${error}" class="alert alert-danger" role="alert">
+                            <p th:text="${error}"></p>
+                        </div>
+                        <div>
+                            <span style="color:red" th:if="${feedbacks.isEmpty()}">Danh sách phản hồi trống</span>
+                            <table th:hidden="${feedbacks.isEmpty()}" class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Ngày tạo</th>
+                                        <th scope="col">Rating</th>
+                                        <th scope="col">Nội dung phản hồi</th>
+                                        <th scope="col">Trạng thái</th>
+                                        <th scope="col">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="feedback : ${feedbacks}">
+                                        <td th:text="${feedback.createdDate}"></td>
+                                        <td th:text="${feedback.rating}"></td>
+                                        <td th:text="${feedback.feedbackContent}"></td>
+                                        <td th:text="${feedback.status}"></td>
+                                        <td th:if="${feedback.status!='Completed'}">
+                                            <button class="btn btn-sm btn-outline-secondary"><a th:href="'/feedback/update?id='+${feedback.id}">Sửa</a></button>
+                                            <button class="btn btn-sm btn-outline-danger" th:onclick="'confirmDelete('+${feedback.id}+');'">Xóa</button>
+                                        </td>
+                                        <td th:if="${feedback.status=='Completed'}">
+                                        <button class="btn btn-sm btn-outline-success"><a th:href="'/feedback/detail?id='+${feedback.id}">Chi tiết</a></button>
+                                    </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer" th:insert="publics/footer.html"></footer>
+
+<!-- JS -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/tiny-slider.js"></script>
+<script src="assets/js/glightbox.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    function confirmDelete(id) {
+        if (confirm("Bạn có chắc chắn muốn xóa phản hồi này không?")) {
+            window.location.href = "/feedback/delete?id=" + id;
+            
+        } else {
+            return;
+        }
+    }
+</script>
+</body>
+
+</html>
